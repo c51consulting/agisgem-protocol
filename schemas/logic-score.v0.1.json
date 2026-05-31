@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://agisgem.io/schemas/logic-score/v0.1.json",
+  "title": "AGIsGEM Logic Score",
+  "description": "Composite, hash-anchored verification score for an agricultural real-world asset. Livestock-first in v0.1; surfaces extend in later versions.",
+  "type": "object",
+  "required": ["spec_version", "score", "subject", "surfaces", "publisher", "audit_fee_routing"],
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "spec_published": {
+      "type": "string",
+      "format": "date"
+    },
+    "score": {
+      "type": "object",
+      "required": ["logic_score", "max_score", "computed_at", "expires_at", "computation_hash", "ipfs_evidence"],
+      "properties": {
+        "logic_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "max_score": { "type": "number", "const": 100 },
+        "computed_at": { "type": "string", "format": "date-time" },
+        "expires_at": { "type": "string", "format": "date-time" },
+        "computation_hash": { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" },
+        "ipfs_evidence": { "type": "string", "pattern": "^ipfs://[A-Za-z0-9]+$" },
+        "risk_band": { "type": "string", "enum": ["A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D", "F"] }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "required": ["type", "cohort_id", "jurisdiction"],
+      "properties": {
+        "type": { "type": "string", "enum": ["livestock_cohort", "carbon_project", "warehouse_receipt", "commodity_lot"] },
+        "species": { "type": "string" },
+        "cohort_id": { "type": "string" },
+        "head_count": { "type": "integer", "minimum": 0 },
+        "pic": {
+          "type": "string",
+          "description": "Property Identification Code (AU); equivalent identifier in other jurisdictions"
+        },
+        "jurisdiction": { "type": "string", "description": "ISO 3166-1 alpha-2 country code" }
+      }
+    },
+    "surfaces": {
+      "type": "object",
+      "description": "Per-surface sub-scores. For livestock_cohort: NLIS 0.30, weight 0.25, sale 0.25, carbon 0.20. Weights MUST sum to 1.0.",
+      "properties": {
+        "nlis": { "$ref": "#/$defs/surface" },
+        "weight": { "$ref": "#/$defs/surface" },
+        "sale": { "$ref": "#/$defs/surface" },
+        "carbon": { "$ref": "#/$defs/surface" }
+      },
+      "additionalProperties": { "$ref": "#/$defs/surface" }
+    },
+    "publisher": {
+      "type": "object",
+      "required": ["agent", "protocol", "contract", "chain"],
+      "properties": {
+        "agent": { "type": "string", "const": "AGIsGEM" },
+        "protocol": { "type": "string", "const": "Virtuals" },
+        "contract": { "type": "string", "pattern": "^0x[a-fA-F0-9]{40}$" },
+        "chain": { "type": "string", "enum": ["base"] }
+      }
+    },
+    "audit_fee_routing": {
+      "type": "object",
+      "required": ["buyback_burn_pct", "treasury_pct", "verifier_pct"],
+      "properties": {
+        "buyback_burn_pct": { "type": "integer", "const": 60 },
+        "treasury_pct": { "type": "integer", "const": 30 },
+        "verifier_pct": { "type": "integer", "const": 10 }
+      }
+    }
+  },
+  "$defs": {
+    "surface": {
+      "type": "object",
+      "required": ["weight", "score", "evidence"],
+      "properties": {
+        "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+        "score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "evidence": { "type": "object" }
+      }
+    }
+  }
+}

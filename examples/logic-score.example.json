@@ -1,0 +1,74 @@
+{
+  "$schema": "https://agisgem.io/schemas/logic-score/v0.1.json",
+  "spec_version": "0.1.0",
+  "spec_published": "2026-06-08",
+  "score": {
+    "logic_score": 87,
+    "max_score": 100,
+    "computed_at": "2026-06-29T14:00:00+10:00",
+    "expires_at": "2026-09-29T14:00:00+10:00",
+    "computation_hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "ipfs_evidence": "ipfs://QmExampleHashReplaceWithRealOnPilot001Publication",
+    "risk_band": "B+"
+  },
+  "subject": {
+    "type": "livestock_cohort",
+    "species": "bovine",
+    "cohort_id": "AGIsGEM-P001-001",
+    "head_count": 100,
+    "pic": "VIC0000000",
+    "jurisdiction": "AU"
+  },
+  "surfaces": {
+    "nlis": {
+      "weight": 0.30,
+      "score": 95,
+      "evidence": {
+        "active_tags_pct": 100,
+        "transfer_history_complete": true,
+        "anomalies": []
+      }
+    },
+    "weight": {
+      "weight": 0.25,
+      "score": 82,
+      "evidence": {
+        "data_points": 14,
+        "first_recorded": "2025-09-12",
+        "last_recorded": "2026-05-20",
+        "growth_rate_kg_per_day": 0.84,
+        "industry_benchmark_kg_per_day": 0.78
+      }
+    },
+    "sale": {
+      "weight": 0.25,
+      "score": 88,
+      "evidence": {
+        "channels": ["AuctionsPlus", "regional_saleyard"],
+        "counterparty_risk": "low",
+        "price_volatility_vs_benchmark": "+4.2%"
+      }
+    },
+    "carbon": {
+      "weight": 0.20,
+      "score": 78,
+      "evidence": {
+        "methodology": "MLA CN30 v2.1",
+        "co2e_per_kg_lwt": 11.4,
+        "industry_avg_co2e_per_kg_lwt": 13.2,
+        "verifier": "internal_v0.1"
+      }
+    }
+  },
+  "publisher": {
+    "agent": "AGIsGEM",
+    "protocol": "Virtuals",
+    "contract": "0xf5ae0Ac5Ee87f3aA80984AD2de18de5CBc0b7395",
+    "chain": "base"
+  },
+  "audit_fee_routing": {
+    "buyback_burn_pct": 60,
+    "treasury_pct": 30,
+    "verifier_pct": 10
+  }
+}
